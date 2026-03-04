@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Revenue Ready? — OMDIGI × Mailchimp</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0F1F33;
+  --navy-mid: #1A2C43;
+  --navy-light: #243852;
+  --blue: #4FC6E0;
+  --blue-dim: rgba(79,198,224,0.12);
+  --yellow: #F5C518;
+  --yellow-dim: rgba(245,197,24,0.12);
+  --white: #FFFFFF;
+  --off: #F2F7FA;
+  --grey: #7A8FA6;
+  --border: rgba(79,198,224,0.18);
+  --radius: 12px;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── BACKGROUND GLOW ── */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(79,198,224,0.08) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.bg-glow-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(245,197,24,0.05) 0%, transparent 70%);
+  bottom: 0; left: -100px;
+}
+
+/* ── LAYOUT ── */
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-pill {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-dim);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.logo-divider { width: 1px; height: 16px; background: var(--border); }
+
+.logo-mc {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.header-tag {
+  font-size: 11px;
+  color: var(--grey);
+  letter-spacing: 0.5px;
+}
+
+/* ── MAIN ── */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp 0.5s ease forwards; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── INTRO SCREEN ── */
+.intro-eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.intro-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.intro-title em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+.intro-sub {
+  font-size: 16px;
+  color: var(--grey);
+  line-height: 1.65;
+  max-width: 520px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.intro-meta {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.meta-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 16px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245,197,24,0.3);
+}
+
+.btn-arrow {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.btn-start:hover .btn-arrow { transform: translateX(4px); }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  margin-bottom: 32px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-section {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.progress-count {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--yellow));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── QUESTION CARD ── */
+.q-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  margin-bottom: -20px;
+  letter-spacing: -4px;
+}
+
+.q-text {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(20px, 3.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.q-context {
+  font-size: 13.5px;
+  color: var(--grey);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+/* ── ANSWER OPTIONS ── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  width: 100%;
+  color: var(--white);
+}
+
+.option:hover {
+  background: var(--blue-dim);
+  border-color: var(--border);
+  transform: translateX(4px);
+}
+
+.option.selected {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+}
+
+.option.selected .opt-marker {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--navy);
+}
+
+.opt-marker {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  margin-top: 1px;
+}
+
+.opt-content {}
+
+.opt-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.opt-sub {
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.4;
+}
+
+/* ── NAV BUTTONS ── */
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-back {
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  color: var(--grey);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-back:hover { border-color: var(--border); color: var(--white); }
+.btn-back:disabled { opacity: 0.3; cursor: default; }
+
+.btn-next {
+  background: var(--navy-light);
+  border: 1.5px solid var(--border);
+  color: var(--blue);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-next.enabled {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.btn-next.enabled:hover {
+  background: var(--blue);
+  color: var(--navy);
+  border-color: var(--blue);
+}
+
+/* ── RESULTS SCREEN ── */
+.results-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.results-eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.score-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.score-ring {
+  position: relative;
+  width: 140px; height: 140px;
+}
+
+.score-ring svg {
+  transform: rotate(-90deg);
+}
+
+.score-ring circle {
+  fill: none;
+  stroke-width: 8;
+}
+
+.ring-bg { stroke: rgba(255,255,255,0.06); }
+.ring-fill {
+  stroke: var(--yellow);
+  stroke-linecap: round;
+  stroke-dasharray: 345;
+  stroke-dashoffset: 345;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.score-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.score-max {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.result-tier {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.result-desc {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ── DIMENSION SCORES ── */
+.dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.dim-card {
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.dim-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.dim-bar-wrap {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.dim-bar {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  transition-delay: 0.3s;
+  width: 0;
+}
+
+.bar-data   { background: var(--blue); }
+.bar-email  { background: #A78BFA; }
+.bar-rev    { background: var(--yellow); }
+.bar-stack  { background: #34D399; }
+
+.dim-score {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.dim-max { font-size: 12px; color: var(--grey); font-weight: 400; }
+
+/* ── GAPS & NEXT STEPS ── */
+.result-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.gaps-list {
+  list-style: none;
+  margin-bottom: 28px;
+}
+
+.gaps-list li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.8);
+}
+
+.gaps-list li:last-child { border-bottom: none; }
+
+.gap-icon {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: rgba(245,197,24,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.steps-list {
+  list-style: none;
+  margin-bottom: 36px;
+}
+
+.steps-list li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.85);
+}
+
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--navy-light);
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── CTA BLOCK ── */
+.cta-block {
+  background: linear-gradient(135deg, var(--navy-light) 0%, #1a3a55 100%);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.cta-text h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cta-text p {
+  font-size: 13px;
+  color: var(--grey);
+  line-height: 1.5;
+}
+
+/* EMAIL FORM */
+.email-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.email-input {
+  flex: 1;
+  min-width: 220px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.email-input::placeholder { color: var(--grey); }
+.email-input:focus { border-color: var(--blue); }
+
+.btn-email {
+  background: var(--yellow);
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.btn-email:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245,197,24,0.25);
+}
+
+.email-sent {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  color: #34D399;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-retake {
+  width: 100%;
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  color: var(--grey);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-retake:hover { border-color: var(--border); color: var(--white); }
+
+/* ── TIER INDICATOR ── */
+.tier-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.tier-seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.07);
+  transition: background 0.5s;
+}
+
+.tier-seg.active { background: var(--yellow); }
+.tier-seg.done { background: rgba(245,197,24,0.3); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header { padding: 16px 20px; }
+  main { padding: 24px 16px; }
+  .dim-grid { grid-template-columns: 1fr; }
+  .cta-block { flex-direction: column; }
+  .q-number { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<div class="app">
+  <header>
+    <div class="logo-group">
+      <span class="logo-pill">OMDIGI</span>
+      <div class="logo-divider"></div>
+      <span class="logo-mc">Mailchimp & Co</span>
+    </div>
+    <span class="header-tag">B2B Revenue Diagnostic</span>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- INTRO -->
+      <div class="screen active" id="screen-intro">
+        <p class="intro-eyebrow">Free Assessment · 4 Minutes</p>
+        <h1 class="intro-title">Are You<br><em>Revenue Ready?</em></h1>
+        <p class="intro-sub">Most B2B manufacturers and distributors use email to communicate. Very few use it to drive measurable revenue. Find out where you stand — and what's actually costing you.</p>
+        <div class="intro-meta">
+          <div class="meta-item"><div class="meta-dot"></div>10 questions</div>
+          <div class="meta-item"><div class="meta-dot"></div>Instant score</div>
+          <div class="meta-item"><div class="meta-dot"></div>Personalised report</div>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">
+          Start your assessment <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- QUESTION -->
+      <div class="screen" id="screen-question">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span class="progress-section" id="q-section">Data Readiness</span>
+            <span class="progress-count" id="q-count">1 of 10</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+          </div>
+        </div>
+
+        <div class="q-number" id="q-num-display">01</div>
+        <h2 class="q-text" id="q-text"></h2>
+        <p class="q-context" id="q-context"></p>
+
+        <div class="options" id="options-list"></div>
+
+        <div class="q-nav">
+          <button class="btn-back" id="btn-back" onclick="prevQ()" disabled>← Back</button>
+          <button class="btn-next" id="btn-next" onclick="nextQ()">Next →</button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="screen" id="screen-results">
+        <div class="results-header">
+          <p class="results-eyebrow">Your Revenue Readiness Score</p>
+          <div class="score-ring-wrap">
+            <div class="score-ring">
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle class="ring-bg" cx="70" cy="70" r="55"/>
+                <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="55"/>
+              </svg>
+              <div class="score-inner">
+                <span class="score-number" id="score-display">0</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+          </div>
+          <h2 class="result-tier" id="result-tier"></h2>
+          <p class="result-desc" id="result-desc"></p>
+        </div>
+
+        <div class="tier-bar" id="tier-bar">
+          <div class="tier-seg" id="ts-1"></div>
+          <div class="tier-seg" id="ts-2"></div>
+          <div class="tier-seg" id="ts-3"></div>
+          <div class="tier-seg" id="ts-4"></div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-card">
+            <div class="dim-name">Data Readiness</div>
+            <div class="dim-bar-wrap"><div class="dim-bar bar-data" id="bar-data"></div></div>
+            <span class="dim-score" id="score-data">0</span><span class="dim-max">/25</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-name">Email Sophistication</div>
+            <div class="dim-bar-wrap"><div class="dim-bar bar-email" id="bar-email"></div></div>
+            <span class="dim-score" id="score-email">0</span><span class="dim-max">/25</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-name">Revenue Linkage</div>
+            <div class="dim-bar-wrap"><div class="dim-bar bar-rev" id="bar-rev"></div></div>
+            <span class="dim-score" id="score-rev">0</span><span class="dim-max">/25</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-name">Stack Integration</div>
+            <div class="dim-bar-wrap"><div class="dim-bar bar-stack" id="bar-stack"></div></div>
+            <span class="dim-score" id="score-stack">0</span><span class="dim-max">/25</span>
+          </div>
+        </div>
+
+        <p class="result-section-title">Your Key Gaps</p>
+        <ul class="gaps-list" id="gaps-list"></ul>
+
+        <p class="result-section-title">3 Things to Do Next</p>
+        <ul class="steps-list" id="steps-list"></ul>
+
+        <div class="cta-block">
+          <div class="cta-text">
+            <h3>Get your full report</h3>
+            <p>We'll email you a personalised PDF with your detailed breakdown and a 90-day roadmap.</p>
+          </div>
+          <div>
+            <div class="email-form" id="email-form">
+              <input type="email" class="email-input" id="email-input" placeholder="your@email.com">
+              <button class="btn-email" onclick="sendReport()">Send my report →</button>
+            </div>
+            <div class="email-sent" id="email-sent">
+              <span>✓</span> Report on its way — check your inbox.
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-retake" onclick="retake()">← Retake the assessment</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+const questions = [
+  // ── DIMENSION 1: DATA READINESS (Q1–Q3, max 25pts combined with Q10 bonus)
+  {
+    section: "Data Readiness",
+    text: "Where does your customer contact data actually live?",
+    context: "Think about where you go when you need to find a customer's email address or purchase history.",
+    options: [
+      { label: "Scattered across inboxes, spreadsheets and someone's head", sub: "No single source of truth", score: 0 },
+      { label: "In our CRM, but it's incomplete or out of date", sub: "Partial data, low confidence", score: 5 },
+      { label: "In our CRM and mostly clean, but not connected to Mailchimp", sub: "Good data, siloed", score: 15 },
+      { label: "Single clean database feeding Mailchimp in real time", sub: "Connected and current", score: 25 },
+    ]
+  },
+  {
+    section: "Data Readiness",
+    text: "How well can you segment your email list by customer behaviour?",
+    context: "For example: separating customers who bought in the last 90 days from those who haven't ordered in a year.",
+    options: [
+      { label: "We can't — everyone gets the same email", sub: "One list, one message", score: 0 },
+      { label: "We can segment by basic fields like industry or state", sub: "Demographic only", score: 8 },
+      { label: "We segment by purchase history or engagement", sub: "Behavioural segmentation in use", score: 18 },
+      { label: "Dynamic segments that update automatically based on behaviour", sub: "Real-time, automated", score: 25 },
+    ]
+  },
+  {
+    section: "Data Readiness",
+    text: "How confident are you in your email list hygiene?",
+    context: "Think about bounce rates, unsubscribes, and whether you know which contacts are actually active customers.",
+    options: [
+      { label: "Not confident — we've never really cleaned it", sub: "High risk of poor deliverability", score: 0 },
+      { label: "We clean it occasionally but no regular process", sub: "Reactive, not proactive", score: 8 },
+      { label: "We review and clean quarterly", sub: "Managed hygiene", score: 18 },
+      { label: "Automated suppression and validation running continuously", sub: "Always-clean list", score: 25 },
+    ]
+  },
+
+  // ── DIMENSION 2: EMAIL SOPHISTICATION (Q4–Q6)
+  {
+    section: "Email Sophistication",
+    text: "What does your typical email program look like right now?",
+    context: "Be honest — what actually goes out the door most weeks?",
+    options: [
+      { label: "Occasional blasts when we have something to announce", sub: "Ad hoc, broadcast-only", score: 0 },
+      { label: "Regular newsletters on a fixed schedule", sub: "Consistent but generic", score: 8 },
+      { label: "Mix of newsletters plus some triggered or automated emails", sub: "Starting to automate", score: 18 },
+      { label: "Full automated journeys: onboarding, re-engagement, post-purchase", sub: "Lifecycle marketing in place", score: 25 },
+    ]
+  },
+  {
+    section: "Email Sophistication",
+    text: "How personalised are the emails you send?",
+    context: "Personalisation beyond just using someone's first name in the subject line.",
+    options: [
+      { label: "Same message to everyone, no personalisation", sub: "Zero customisation", score: 0 },
+      { label: "First name and maybe company name", sub: "Surface-level only", score: 8 },
+      { label: "Content varies based on industry or purchase history", sub: "Meaningful personalisation", score: 18 },
+      { label: "Individual product recommendations, dynamic content blocks", sub: "1-to-1 at scale", score: 25 },
+    ]
+  },
+  {
+    section: "Email Sophistication",
+    text: "If a customer hasn't ordered in 6 months, what happens?",
+    context: "Does your email program know — and do anything about it?",
+    options: [
+      { label: "Nothing. They just keep getting our newsletter", sub: "No win-back logic", score: 0 },
+      { label: "We might notice and manually send something", sub: "Reactive and inconsistent", score: 8 },
+      { label: "They enter a re-engagement sequence automatically", sub: "Automated win-back", score: 18 },
+      { label: "Scored, flagged, and handled across email + sales outreach", sub: "Revenue recovery workflow", score: 25 },
+    ]
+  },
+
+  // ── DIMENSION 3: REVENUE LINKAGE (Q7–Q8)
+  {
+    section: "Revenue Linkage",
+    text: "Can you directly attribute a sale or order to an email campaign?",
+    context: "If your CEO asked 'what did our email program bring in last quarter?' — how would you answer?",
+    options: [
+      { label: "No — we have no way to connect emails to revenue", sub: "Zero attribution", score: 0 },
+      { label: "We can see clicks, but not what happened after", sub: "Traffic only, no conversion data", score: 8 },
+      { label: "We track some conversions but it's not consistent", sub: "Partial view", score: 18 },
+      { label: "Full attribution: email → click → order, tracked and reported", sub: "Revenue attribution in place", score: 25 },
+    ]
+  },
+  {
+    section: "Revenue Linkage",
+    text: "How does your sales team interact with your email marketing data?",
+    context: "Does a salesperson know if their customer just opened a product email before they call?",
+    options: [
+      { label: "They don't — email and sales operate completely separately", sub: "Total silo", score: 0 },
+      { label: "Occasionally we'll share a campaign report with the team", sub: "Passive sharing", score: 8 },
+      { label: "Sales can see email engagement in the CRM", sub: "Visibility without workflow", score: 18 },
+      { label: "Email signals trigger sales tasks and call priorities automatically", sub: "Intent-driven sales motion", score: 25 },
+    ]
+  },
+
+  // ── DIMENSION 4: STACK INTEGRATION (Q9–Q10)
+  {
+    section: "Stack Integration",
+    text: "How well does Mailchimp connect to the rest of your tech stack?",
+    context: "Think ERP, CRM, ecommerce platform, or order management system.",
+    options: [
+      { label: "It doesn't — Mailchimp is completely standalone", sub: "Isolated tool", score: 0 },
+      { label: "Manual exports/imports to keep things in sync", sub: "Human-powered integration", score: 8 },
+      { label: "Basic integration with one other system", sub: "Partial connectivity", score: 18 },
+      { label: "Bi-directional sync across CRM, ERP and ecommerce platform", sub: "Fully connected stack", score: 25 },
+    ]
+  },
+  {
+    section: "Stack Integration",
+    text: "When you look at your email reporting, what do you actually see?",
+    context: "Open rates are a starting point — but what's downstream of a click?",
+    options: [
+      { label: "Open rates and click rates. That's about it.", sub: "Vanity metrics only", score: 0 },
+      { label: "Opens, clicks, and unsubscribes — standard dashboard", sub: "Delivery metrics", score: 8 },
+      { label: "Engagement metrics plus some conversion tracking", sub: "Getting closer to revenue", score: 18 },
+      { label: "Revenue per email, customer LTV impact, and pipeline influenced", sub: "True revenue intelligence", score: 25 },
+    ]
+  },
+];
+
+const tiers = [
+  {
+    min: 0, max: 30,
+    label: "Broadcast Machine",
+    desc: "You're using email to push information out — but it's not connected to how your customers behave or what drives orders. The good news: the gap between where you are and meaningful revenue impact is smaller than you think.",
+    color: "#F87171",
+    gaps: [
+      { icon: "⚡", text: "Your customer data is fragmented — email, CRM and order history aren't talking to each other, so personalisation at scale is impossible right now." },
+      { icon: "📡", text: "Email is operating as a broadcast channel. There's no feedback loop connecting sends to sales outcomes, which makes it invisible to the business." },
+      { icon: "🔌", text: "Mailchimp is a standalone tool in your stack. Without integration, you're missing the automation triggers that turn email into a revenue lever." },
+    ],
+    steps: [
+      "Start with a data audit: map where your customer data lives and identify the single most important integration to build first (usually CRM or ERP → Mailchimp).",
+      "Set up three basic automations this quarter: welcome series for new customers, re-engagement at 90 days no order, and post-purchase follow-up.",
+      "Add UTM tracking to all email links and connect to your analytics platform so you can begin building an attribution picture — even a basic one.",
+    ]
+  },
+  {
+    min: 31, max: 55,
+    label: "Getting Warmer",
+    desc: "You've got the right instincts and some real foundations. But there are critical gaps in your data connections and attribution that are leaving revenue on the table — and making it hard to prove email's value internally.",
+    color: "#FB923C",
+    gaps: [
+      { icon: "🔗", text: "Your segmentation is working to a point, but it's not yet driven by real-time behavioural signals — which means your timing and relevance are still inconsistent." },
+      { icon: "📊", text: "You can see email engagement but you can't connect it to orders or pipeline. The CEO question — 'what did email bring in?' — is still hard to answer." },
+      { icon: "🤝", text: "Your sales team and email program are operating in parallel rather than together. Email engagement signals aren't informing who gets called and when." },
+    ],
+    steps: [
+      "Prioritise connecting your email engagement data to your CRM so sales can see intent signals before outreach — even read-only visibility changes call quality immediately.",
+      "Build a single revenue attribution report: identify your top 3 email campaigns from last quarter and trace what percentage of openers placed an order within 30 days.",
+      "Introduce behavioural triggers to replace your next scheduled broadcast — start with a 'product viewed but not ordered' sequence if you have the data to support it.",
+    ]
+  },
+  {
+    min: 56, max: 78,
+    label: "Revenue Adjacent",
+    desc: "You're doing more with email than most B2B companies your size. Your data is cleaner, your automation is running, and you have some attribution visibility. The final step — connecting the whole picture — is what separates you from a true revenue engine.",
+    color: "#4FC6E0",
+    gaps: [
+      { icon: "📈", text: "Your attribution is partial — you can see conversions but not full customer lifetime value impact from email. This is what will get budget approved and headcount justified." },
+      { icon: "⚙️", text: "Some of your integrations are one-directional or rely on manual intervention. True bi-directional sync would let Mailchimp respond to what happens in your ERP in real time." },
+      { icon: "🎯", text: "Your personalisation is good at the segment level but not yet at the individual level. Dynamic content tied to purchase history and predicted next order would lift your already-solid results." },
+    ],
+    steps: [
+      "Build a full-funnel email attribution model: map the path from first email open to first order and from re-engagement email to reactivated customer — this becomes your business case for investment.",
+      "Audit your current integrations for bi-directionality — identify one workflow where data flowing back from your order system into Mailchimp would trigger a more timely or relevant communication.",
+      "Test dynamic product recommendation blocks in your next three campaigns using purchase history data — this is the single highest-ROI personalisation move available to B2B distributors.",
+    ]
+  },
+  {
+    min: 79, max: 100,
+    label: "Revenue Engine",
+    desc: "You're operating at a level that most ANZ B2B companies haven't reached. Your email program is connected, intelligent, and measurable. The opportunity now is to go from revenue contributor to revenue predictor.",
+    color: "#F5C518",
+    gaps: [
+      { icon: "🔮", text: "You're reporting on what email has done — the next level is using your data to predict what customers are about to do, and getting ahead of it with proactive outreach." },
+      { icon: "💡", text: "Your program is sophisticated but may not be fully visible to leadership. Building a revenue intelligence dashboard that non-marketers can read is what gets email treated as a core business asset." },
+      { icon: "🌐", text: "You have the data and the infrastructure — the opportunity is to extend your model to new customer segments or markets where competitors are still sending newsletters." },
+    ],
+    steps: [
+      "Develop a predictive re-order model: use purchase frequency data to identify customers approaching their typical reorder window and trigger outreach before they look elsewhere.",
+      "Create a monthly email revenue dashboard for your leadership team — keep it to three numbers: revenue influenced, customers reactivated, and pipeline created.",
+      "Document your email program as a case study and share it internally — you're ahead of market and the methodology is worth capturing before the market catches up.",
+    ]
+  },
+];
+
+let current = 0;
+let answers = new Array(10).fill(null);
+
+function startQuiz() {
+  show('screen-question');
+  renderQ(0);
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQ(idx) {
+  const q = questions[idx];
+  document.getElementById('q-section').textContent = q.section;
+  document.getElementById('q-count').textContent = `${idx + 1} of ${questions.length}`;
+  document.getElementById('q-num-display').textContent = String(idx + 1).padStart(2, '0');
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-context').textContent = q.context;
+  document.getElementById('progress-fill').style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+  const letters = ['A','B','C','D'];
+  const list = document.getElementById('options-list');
+  list.innerHTML = q.options.map((o, i) => `
+    <button class="option ${answers[idx] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+      <div class="opt-marker">${letters[i]}</div>
+      <div class="opt-content">
+        <div class="opt-label">${o.label}</div>
+        <div class="opt-sub">${o.sub}</div>
+      </div>
+    </button>
+  `).join('');
+
+  document.getElementById('btn-back').disabled = idx === 0;
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = idx === questions.length - 1 ? 'See my results →' : 'Next →';
+  updateNextBtn();
+}
+
+function selectAnswer(i) {
+  answers[current] = i;
+  document.querySelectorAll('.option').forEach((el, j) => {
+    el.classList.toggle('selected', j === i);
+    el.querySelector('.opt-marker').textContent = ['A','B','C','D'][j];
+  });
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById('btn-next');
+  if (answers[current] !== null) {
+    btn.classList.add('enabled');
+  } else {
+    btn.classList.remove('enabled');
+  }
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current === questions.length - 1) {
+    showResults();
+    return;
+  }
+  current++;
+  renderQ(current);
+}
+
+function prevQ() {
+  if (current === 0) return;
+  current--;
+  renderQ(current);
+}
+
+function showResults() {
+  // Calculate dimension scores
+  const dimScores = {
+    data:  scoreFor([0,1,2]),
+    email: scoreFor([3,4,5]),
+    rev:   scoreFor([6,7]),
+    stack: scoreFor([8,9])
+  };
+  const total = dimScores.data + dimScores.email + dimScores.rev + dimScores.stack;
+
+  // Find tier
+  const tier = tiers.find(t => total >= t.min && total <= t.max) || tiers[0];
+
+  // Render
+  show('screen-results');
+
+  // Animate score ring
+  setTimeout(() => {
+    const pct = total / 100;
+    const circumference = 345;
+    document.getElementById('ring-fill').style.strokeDashoffset = circumference - (circumference * pct);
+    document.getElementById('ring-fill').style.stroke = tier.color;
+
+    // Count up score
+    let n = 0;
+    const target = total;
+    const interval = setInterval(() => {
+      n = Math.min(n + 2, target);
+      document.getElementById('score-display').textContent = n;
+      if (n >= target) clearInterval(interval);
+    }, 20);
+  }, 100);
+
+  document.getElementById('result-tier').textContent = tier.label;
+  document.getElementById('result-tier').style.color = tier.color;
+  document.getElementById('result-desc').textContent = tier.desc;
+
+  // Dimension bars
+  setTimeout(() => {
+    setDimBar('data', dimScores.data, 75);
+    setDimBar('email', dimScores.email, 75);
+    setDimBar('rev', dimScores.rev, 50);
+    setDimBar('stack', dimScores.stack, 50);
+    document.getElementById('score-data').textContent = dimScores.data;
+    document.getElementById('score-email').textContent = dimScores.email;
+    document.getElementById('score-rev').textContent = dimScores.rev;
+    document.getElementById('score-stack').textContent = dimScores.stack;
+  }, 300);
+
+  // Tier bar
+  const tierIndex = tiers.indexOf(tier);
+  for (let i = 0; i < 4; i++) {
+    const seg = document.getElementById(`ts-${i+1}`);
+    if (i < tierIndex) seg.classList.add('done');
+    else if (i === tierIndex) seg.classList.add('active');
+  }
+
+  // Gaps
+  document.getElementById('gaps-list').innerHTML = tier.gaps.map(g =>
+    `<li><div class="gap-icon">${g.icon}</div><span>${g.text}</span></li>`
+  ).join('');
+
+  // Steps
+  document.getElementById('steps-list').innerHTML = tier.steps.map((s, i) =>
+    `<li><div class="step-num">${i+1}</div><span>${s}</span></li>`
+  ).join('');
+}
+
+function scoreFor(indices) {
+  // Normalise each question to its max contribution to the dimension
+  return indices.reduce((sum, i) => {
+    const q = questions[i];
+    const ans = answers[i];
+    if (ans === null) return sum;
+    return sum + q.options[ans].score;
+  }, 0);
+}
+
+function setDimBar(id, score, maxRaw) {
+  // Display /25 but calculate from raw
+  const pct = Math.round((score / maxRaw) * 100);
+  const displayScore = Math.round((score / maxRaw) * 25);
+  document.getElementById(`bar-${id}`).style.width = `${pct}%`;
+  document.getElementById(`score-${id}`).textContent = displayScore;
+}
+
+function sendReport() {
+  const email = document.getElementById('email-input').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').style.borderColor = '#F87171';
+    return;
+  }
+  document.getElementById('email-form').style.display = 'none';
+  document.getElementById('email-sent').style.display = 'flex';
+}
+
+function retake() {
+  answers = new Array(10).fill(null);
+  current = 0;
+  document.querySelectorAll('.tier-seg').forEach(s => s.classList.remove('active','done'));
+  show('screen-intro');
+}
+</script>
+</body>
+</html>
